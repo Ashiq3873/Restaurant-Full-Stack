@@ -1,0 +1,473 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BABY GAME THEME RESTAURANT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow: #FFE14D;
+      --yellow-dark: #C9A800;
+      --pink: #FF5FA0;
+      --pink-dark: #C0006A;
+      --cyan: #00D4FF;
+      --cyan-dark: #007FAA;
+      --purple: #8B5CF6;
+      --purple-dark: #5B21B6;
+      --green: #22D3A0;
+      --green-dark: #0D7A5B;
+      --orange: #FF7A1A;
+      --bg: #0D0B1E;
+      --bg2: #16132E;
+      --bg3: #1F1A3C;
+      --text: #F0EEFF;
+      --text-muted: #9B93CC;
+      --border: rgba(139,92,246,0.25);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(139,92,246,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 30% at 90% 80%, rgba(0,212,255,0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 25% at 10% 70%, rgba(255,95,160,0.10) 0%, transparent 60%);
+    }
+
+    /* ── Pixel grid overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(139,92,246,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139,92,246,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: #fff;
+      font-family: 'Bungee', cursive;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .header h1 {
+      font-family: 'Bungee', cursive;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 40%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 30px rgba(255,122,26,0.4));
+      margin-bottom: 0.75rem;
+    }
+
+    .header-sub {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-y { background: var(--yellow); }
+    .dot-p { background: var(--pink); }
+    .dot-c { background: var(--cyan); }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--cyan), var(--pink));
+    }
+
+    .card-label {
+      font-family: 'Bungee', cursive;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    /* ── CUSTOMER INPUTS ── */
+    .customer-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 540px) {
+      .customer-box { grid-template-columns: 1fr; }
+    }
+
+    .field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-wrap label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      background: var(--bg3);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.65rem 1rem;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(139,92,246,0.2);
+    }
+
+    input::placeholder { color: rgba(155,147,204,0.45); }
+
+    /* ── TABLE ── */
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+    }
+
+    thead th {
+      font-family: 'Bungee', cursive;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-align: left;
+      padding: 0 0.75rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    thead th:last-child { text-align: center; }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(139,92,246,0.1);
+      transition: background 0.15s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(139,92,246,0.05); }
+
+    tbody td {
+      padding: 0.6rem 0.75rem;
+      vertical-align: middle;
+    }
+
+    tbody td input[type="text"],
+    tbody td input[type="number"] {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    tbody td input[type="number"] { width: 90px; }
+
+    .rowTotal {
+      font-family: 'Bungee', cursive;
+      font-size: 1rem;
+      color: var(--cyan);
+      min-width: 80px;
+      white-space: nowrap;
+    }
+
+    /* ── BUTTONS ── */
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Bungee', cursive;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      padding: 0.75rem 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0) scale(0.97); }
+
+    .btn-add {
+      background: linear-gradient(135deg, var(--green), var(--cyan-dark));
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(0,212,255,0.3);
+    }
+
+    .btn-add:hover { box-shadow: 0 8px 24px rgba(0,212,255,0.45); filter: brightness(1.08); }
+
+    .btn-generate {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(139,92,246,0.4);
+      flex: 1;
+      justify-content: center;
+    }
+
+    .btn-generate:hover { box-shadow: 0 8px 28px rgba(255,95,160,0.45); filter: brightness(1.08); }
+
+    .delete-btn {
+      background: rgba(255,95,160,0.12);
+      border: 1px solid rgba(255,95,160,0.3);
+      border-radius: 8px;
+      color: var(--pink);
+      font-size: 1rem;
+      cursor: pointer;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .delete-btn:hover { background: rgba(255,95,160,0.25); transform: scale(1.1); }
+
+    /* ── TOTAL ── */
+    .total-section {
+      background: linear-gradient(135deg, var(--bg3), var(--bg2));
+      border: 1.5px solid rgba(255,225,77,0.3);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .total-label {
+      font-family: 'Bungee', cursive;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    #grandTotal {
+      font-family: 'Bungee', cursive;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 12px rgba(255,225,77,0.4));
+    }
+
+    /* ── DECORATIVE PIXELS ── */
+    .pixel-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 1.5rem;
+      justify-content: center;
+      opacity: 0.5;
+    }
+
+    .pixel {
+      width: 8px; height: 8px;
+      border-radius: 2px;
+      animation: pixelPulse 2s ease-in-out infinite;
+    }
+
+    .pixel:nth-child(odd) { animation-delay: 0.3s; }
+    .pixel:nth-child(3n) { animation-delay: 0.6s; }
+
+    @keyframes pixelPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.6); }
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.78rem;
+      color: rgba(155,147,204,0.4);
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-badge">✦ Est. 2024 ✦</div>
+    <h1>🎮 Baby Game<br>Theme Restaurant</h1>
+    <div class="header-sub">
+      <span>Fun</span>
+      <span class="dot dot-y"></span>
+      <span>Food</span>
+      <span class="dot dot-p"></span>
+      <span>Gaming</span>
+      <span class="dot dot-c"></span>
+      <span>Happiness</span>
+    </div>
+  </div>
+
+  <!-- Pixel decoration -->
+  <div class="pixel-row">
+    <div class="pixel" style="background:var(--yellow)"></div>
+    <div class="pixel" style="background:var(--pink)"></div>
+    <div class="pixel" style="background:var(--cyan)"></div>
+    <div class="pixel" style="background:var(--purple)"></div>
+    <div class="pixel" style="background:var(--green)"></div>
+    <div class="pixel" style="background:var(--orange)"></div>
+    <div class="pixel" style="background:var(--yellow)"></div>
+    <div class="pixel" style="background:var(--pink)"></div>
+    <div class="pixel" style="background:var(--cyan)"></div>
+    <div class="pixel" style="background:var(--purple)"></div>
+    <div class="pixel" style="background:var(--green)"></div>
+    <div class="pixel" style="background:var(--orange)"></div>
+  </div>
+
+  <!-- Customer Info -->
+  <div class="card">
+    <div class="card-label">👤 Customer Info</div>
+    <div class="customer-box">
+      <div class="field-wrap">
+        <label for="customerName">Customer Name</label>
+        <input type="text" id="customerName" placeholder="e.g. Arjun Kumar">
+      </div>
+      <div class="field-wrap">
+        <label for="customerPhone">Phone Number</label>
+        <input type="text" id="customerPhone" placeholder="e.g. +91 98765 43210">
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Table -->
+  <div class="card">
+    <div class="card-label">🍔 Order Items</div>
+    <div class="table-container">
+      <table id="itemsTable">
+        <thead>
+          <tr>
+            <th>Food Item</th>
+            <th>Qty</th>
+            <th>Price (₹)</th>
+            <th>Total</th>
+            <th>Del</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr>
+            <td><input type="text" class="itemName" placeholder="e.g. Burger Blast"></td>
+            <td><input type="number" class="qty" value="1" min="1"></td>
+            <td><input type="number" class="price" value="0" min="0"></td>
+            <td class="rowTotal">₹0</td>
+            <td><button class="delete-btn" onclick="deleteRow(this)">✕</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="button-group" style="margin-bottom: 1.5rem;">
+    <button class="btn btn-add" onclick="addRow()">
+      ＋ Add Item
+    </button>
+    <button class="btn btn-generate" onclick="submitBill()">
+      🧾 Generate PDF Bill
+    </button>
+  </div>
+
+  <!-- Grand Total -->
+  <div class="total-section">
+    <div>
+      <div class="total-label">Grand Total</div>
+      <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">incl. all items</div>
+    </div>
+    <div id="grandTotal">₹0</div>
+  </div>
+
+  <div class="footer">🎮 BABY GAME THEME RESTAURANT &nbsp;·&nbsp; LEVEL UP YOUR TASTE</div>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
